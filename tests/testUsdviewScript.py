@@ -54,3 +54,12 @@ class UsdviewScriptArgumentTestCase(unittest.TestCase):
             stageArg = "stage path with spaces.usda"
             result = subprocess.run(
                 [str(scriptPath), "--norender", stageArg],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+            lines = result.stdout.strip().splitlines()
+            self.assertEqual(lines[0], "2", f"unexpected arg count: {lines!r}")
+            self.assertEqual(lines[1], "--norender")
+            self.assertEqual(lines[2], stageArg)
